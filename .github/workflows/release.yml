@@ -23,7 +23,13 @@ jobs:
         shell: bash
         run: |
           test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
-      - name: Compilar y publicar instalador y metadatos de actualización
-        run: npm run dist:win -- --publish always
+      - name: Compilar instalador y metadatos
+        run: npm run dist:win -- --publish never
+      - name: Publicar en GitHub Releases
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.exe dist/*.exe.blockmap dist/latest.yml \
+            --verify-tag --title "Genialme ${GITHUB_REF_NAME#v}" \
+            --notes "Instalador de Genialme para Windows de 64 bits, sin firma Authenticode."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
