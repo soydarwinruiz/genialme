@@ -1,0 +1,38 @@
+{
+  "name": "genialme",
+  "version": "0.1.0",
+  "description": "Editor de presentaciones interactivas",
+  "author": "Genialme",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "node server.mjs",
+    "desktop": "electron .",
+    "check": "node --check server.mjs && node --check public/app.js && node --check desktop/main.cjs",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.genialme.studio",
+    "productName": "Genialme",
+    "files": ["desktop/main.cjs", "public/**/*"],
+    "artifactName": "Genialme-Setup-${version}-${arch}.${ext}",
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "soydarwinruiz",
+      "repo": "genialme",
+      "releaseType": "release"
+    }
+  }
+}

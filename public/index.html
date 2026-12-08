@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genialme Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Genialme Studio"><span>✳</span> genialme</a>
+    <input id="project" aria-label="Nombre del proyecto" maxlength="90">
+    <div class="top-actions"><span id="save-status" role="status"></span><button id="present" class="primary">▷ Presentar</button></div>
+  </header>
+  <main class="studio">
+    <aside class="slides">
+      <div class="panel-head"><h2>Diapositivas</h2><button id="add" class="icon" title="Añadir diapositiva" aria-label="Añadir diapositiva">+</button></div>
+      <div id="slides"></div>
+    </aside>
+    <section class="workspace" aria-label="Lienzo">
+      <div class="toolbar"><button id="add-text">T &nbsp; Texto</button><button id="add-image">＋ &nbsp; Imagen</button><button id="add-action">◇ &nbsp; Ventana modal</button><input type="file" id="image-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden></div>
+      <div class="canvas-wrap"><div id="canvas"></div></div>
+      <div id="counter" class="counter"></div>
+    </section>
+    <aside class="inspector">
+      <div class="panel-head"><h2>Propiedades</h2></div>
+      <div id="properties"></div>
+    </aside>
+  </main>
+  <dialog id="presentation" aria-label="Presentación">
+    <div class="player"><button id="close" class="close" aria-label="Cerrar presentación">×</button><div id="play-slide"></div><div class="player-nav"><button id="prev" aria-label="Diapositiva anterior">←</button><span id="play-count"></span><button id="next" aria-label="Diapositiva siguiente">→</button></div></div>
+  </dialog>
+  <dialog id="popup" aria-labelledby="popup-title" aria-describedby="popup-text">
+    <div class="popup-content">
+      <form method="dialog" class="popup-header">
+        <h2 id="popup-title"></h2>
+        <button aria-label="Cerrar ventana" autofocus>×</button>
+      </form>
+      <p id="popup-text"></p>
+    </div>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
